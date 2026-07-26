@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 40% 96%;
+    --foreground: 30 30% 10%;
+    --card: 40 30% 92%;
+    --card-foreground: 30 30% 10%;
+    --popover: 40 40% 96%;
+    --popover-foreground: 30 30% 10%;
+    --primary: 24 100% 24%;
+    --primary-foreground: 40 40% 96%;
+    --secondary: 85 50% 25%;
+    --secondary-foreground: 40 40% 96%;
+    --muted: 40 20% 88%;
+    --muted-foreground: 30 20% 40%;
+    --accent: 35 100% 50%;
+    --accent-foreground: 30 30% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 40% 96%;
+    --border: 30 30% 10%;
+    --input: 30 30% 10%;
+    --ring: 85 50% 25%;
+    --radius: 2px;
+    --pixel-shadow: 30 30% 10%;
+  }
+
+  .dark {
+    --background: 240 20% 10%;
+    --foreground: 40 40% 96%;
+    --card: 240 20% 13%;
+    --card-foreground: 40 40% 96%;
+    --popover: 240 20% 10%;
+    --popover-foreground: 40 40% 96%;
+    --primary: 85 50% 40%;
+    --primary-foreground: 40 40% 96%;
+    --secondary: 220 50% 50%;
+    --secondary-foreground: 40 40% 96%;
+    --muted: 240 20% 20%;
+    --muted-foreground: 40 20% 70%;
+    --accent: 15 100% 55%;
+    --accent-foreground: 40 40% 96%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 40% 96%;
+    --border: 40 40% 96%;
+    --input: 40 40% 96%;
+    --ring: 85 50% 40%;
+    --pixel-shadow: 0 0% 0%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground text-lg;
+    font-family: var(--font-retro), monospace;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-pixel), monospace;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+
+  p, span, a, li, td, th, input, textarea, select, button {
+    font-family: var(--font-retro), monospace;
+    font-size: 1.25rem;
+  }
+}
+
+@layer components {
+  .pixel-border {
+    border: 3px solid hsl(var(--border));
+    box-shadow: 4px 4px 0px 0px hsl(var(--pixel-shadow));
+    border-radius: 2px;
+  }
+
+  .pixel-border-sm {
+    border: 2px solid hsl(var(--border));
+    box-shadow: 2px 2px 0px 0px hsl(var(--pixel-shadow));
+    border-radius: 2px;
+  }
+
+  .pixel-border-lg {
+    border: 4px solid hsl(var(--border));
+    box-shadow: 6px 6px 0px 0px hsl(var(--pixel-shadow));
+    border-radius: 2px;
+  }
+
+  .pixel-btn {
+    border: 3px solid hsl(var(--border));
+    box-shadow: 4px 4px 0px 0px hsl(var(--pixel-shadow));
+    border-radius: 2px;
+    font-family: var(--font-pixel), monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    transition: all 0.1s ease-in-out;
+    cursor: pointer;
+  }
+
+  .pixel-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px hsl(var(--pixel-shadow));
+  }
+
+  .pixel-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px hsl(var(--pixel-shadow));
+  }
+
+  .pixel-card {
+    border: 3px solid hsl(var(--border));
+    box-shadow: 6px 6px 0px 0px hsl(var(--pixel-shadow));
+    border-radius: 2px;
+    background-color: hsl(var(--card));
+  }
+
+  .pixel-card:hover {
+    box-shadow: 8px 8px 0px 0px hsl(var(--pixel-shadow));
+    transform: translate(-2px, -2px);
+    transition: all 0.1s ease-in-out;
+  }
+
+  .scanlines::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .pixel-input {
+    border: 3px solid hsl(var(--border));
+    border-radius: 2px;
+    background-color: hsl(var(--background));
+    font-family: var(--font-retro), monospace;
+    font-size: 1.25rem;
+    padding: 0.5rem 1rem;
+    transition: all 0.1s ease-in-out;
+    width: 100%;
+  }
+
+  .pixel-input:focus {
+    outline: none;
+    box-shadow: 0px 0px 0px 3px hsl(var(--ring));
+  }
+
+  .pixel-badge {
+    border: 2px solid hsl(var(--border));
+    border-radius: 2px;
+    padding: 0.25rem 0.75rem;
+    font-family: var(--font-pixel), monospace;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+  }
+
+  .text-glitch {
+    text-shadow:
+      2px 2px 0px hsl(var(--accent)),
+      -2px -2px 0px hsl(var(--primary));
+  }
+
+  .pixel-spinner {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .pixel-spinner div {
+    background-color: hsl(var(--primary));
+    animation: pixel-spin 1s steps(8) infinite;
+  }
+
+  .pixel-spinner div:nth-child(3n + 1) { animation-delay: 0s; }
+  .pixel-spinner div:nth-child(3n + 2) { animation-delay: 0.1s; }
+  .pixel-spinner div:nth-child(3n + 3) { animation-delay: 0.2s; }
+
+  @keyframes pixel-spin {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .pixel-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-pixel), monospace;
+    font-size: 0.75rem;
+  }
+
+  .pixel-divider::before,
+  .pixel-divider::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      hsl(var(--border)) 0px,
+      hsl(var(--border)) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}

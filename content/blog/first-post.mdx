@@ -1,0 +1,30 @@
+---
+title: 'Getting Started with Next.js 14'
+date: '2024-01-15'
+excerpt: 'Learn how to build modern web applications with Next.js 14 and the App Router.'
+thumbnail: '/blog/nextjs-14.jpg'
+---
+
+# Getting Started with Next.js 14
+
+Next.js 14 introduces several groundbreaking features that make building web applications faster and more efficient.
+
+## The App Router
+
+The App Router is a new paradigm for building applications with Next.js. It provides:
+
+- **Server Components**: Render components on the server for better performance
+- **Streaming**: Progressively render UI components
+- **React Suspense**: Built-in support for loading states
+
+## Key Features
+
+### Server Actions
+
+Server Actions allow you to run server-side code directly from your components:
+
+```typescript
+async function submitForm(formData: FormData) {
+  'use server'
+  // Process form data on the server
+}
