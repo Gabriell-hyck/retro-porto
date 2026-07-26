@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Press_Start_2P, VT323 } from 'next/font/google';
-import { ThemeProvider } from 'next-themes';
+import { ThemeProvider } from '@/components/theme-provider';
 import './globals.css';
 
 const pressStart2P = Press_Start_2P({
