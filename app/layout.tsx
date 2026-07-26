@@ -29,7 +29,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
       <body className={`${pressStart2P.variable} ${vt323.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
