@@ -27,7 +27,6 @@ export interface UserData {
   name: string;
   tagline: string;
   email: string;
-  cvUrl: string;
   profilePicture: string;
   aboutDescription: string[];
   banner: {
