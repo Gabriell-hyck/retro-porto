@@ -116,7 +116,7 @@ export const userData: UserData = {
       title: 'Holy-C Journal',
       description: 'Analisis mendalam tentang TempleOs beserta HolyC. Mencakup arsitekstur, model kompilasi JIT, sintaks unik, dan kisah luar biasa dari penciptanya, Terry A Davis, dilengkapi juga dengan konteks historis ',
       image: '/projects/templeos.png',
-      category: 'jourñal',
+      category: 'journal',
       techStack: ['-', '-', '-'],
     },
   ],
