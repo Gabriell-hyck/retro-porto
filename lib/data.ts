@@ -1,6 +1,5 @@
 export interface SocialLinks {
   github: string;
-  linkedin: string;
   twitter: string;
   instagram: string;
   tiktok: string;
