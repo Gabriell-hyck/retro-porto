@@ -18,7 +18,7 @@ const vt323 = VT323({
 });
 
 export const metadata: Metadata = {
-  title: 'Alex Chen - Full-Stack Developer Portfolio',
+  title: 'Gabril Ananda Dewaruci - Full-Stack Developer Portfolio',
   description: 'Professional portfolio showcasing projects, skills, and blog posts.',
 };
 
@@ -30,8 +30,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/pixel-favicon.ico" />
-      </head>
       <body className={`${pressStart2P.variable} ${vt323.variable} antialiased`}>
         <ThemeProvider
           attribute="class"

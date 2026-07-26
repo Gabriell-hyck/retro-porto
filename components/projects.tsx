@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { userData } from '@/lib/data';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 
-type FilterCategory = 'all' | 'web' | 'mobile' | 'design';
+type FilterCategory = 'all' | 'web' | 'mobile' | 'design' | 'journal';
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
@@ -19,6 +19,7 @@ export function ProjectsSection() {
     { label: 'WEB', value: 'web' },
     { label: 'MOBILE', value: 'mobile' },
     { label: 'DESIGN', value: 'design' },
+    { label: 'JOURNAL', value: 'journal' },
   ];
 
   const filteredProjects = userData.projects.filter(

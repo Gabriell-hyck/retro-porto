@@ -52,7 +52,7 @@ export const userData: UserData = {
   banner: {
     type: 'gif',
     src: '/banner/banner-animation.gif',
-    fallbackImage: '/banner/banner-static.jpg',
+    fallbackImage: '/images/profile.jpg',
   },
   socialLinks: {
     github: 'https://github.com/Gabriell-hyck',
@@ -125,21 +125,21 @@ export const userData: UserData = {
       title: 'Building Scalable React Applications',
       excerpt: 'Learn the best practices for structuring large-scale React applications with TypeScript.',
       date: '2024-01-15',
-      thumbnail: '/blog/react-scaling.jpg',
+      thumbnail: '/projects/novel.png',
     },
     {
       slug: 'nextjs-14-features',
       title: "What's New in Next.js 14",
       excerpt: 'Exploring the latest features and improvements in Next.js 14 including the App Router.',
       date: '2024-01-10',
-      thumbnail: '/blog/nextjs-14.jpg',
+      thumbnail: '/projects/habit.png',
     },
     {
       slug: 'typescript-best-practices',
       title: 'TypeScript Best Practices in 2024',
       excerpt: 'Essential TypeScript patterns and practices for building maintainable applications.',
       date: '2024-01-05',
-      thumbnail: '/blog/typescript.jpg',
+      thumbnail: '/projects/8f.png',
     },
   ],
 };
