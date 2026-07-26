@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
-import { Clock, Code2 } from 'lucide-react';
+import { Clock, Code2, Play, Pause } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { userData } from '@/lib/data';
 import { fetchWakaTimeStats, WakaTimeStats } from '@/lib/wakatime';
@@ -18,6 +18,12 @@ export function AboutSection() {
   const [loading, setLoading] = useState(true);
   const [bannerError, setBannerError] = useState(false);
   const { ref, controls } = useScrollReveal();
+
+  // Music player states
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     async function loadStats() {
@@ -34,6 +40,56 @@ export function AboutSection() {
 
     loadStats();
   }, []);
+
+  // Music player effects
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const updateTime = () => setCurrentTime(audio.currentTime);
+    const updateDuration = () => setDuration(audio.duration);
+    const onEnded = () => setIsPlaying(false);
+
+    audio.addEventListener('timeupdate', updateTime);
+    audio.addEventListener('loadedmetadata', updateDuration);
+    audio.addEventListener('ended', onEnded);
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime);
+      audio.removeEventListener('loadedmetadata', updateDuration);
+      audio.removeEventListener('ended', onEnded);
+    };
+  }, []);
+
+  const togglePlay = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  const formatTime = (time: number) => {
+    if (isNaN(time) || time === Infinity) return '0:00';
+    const mins = Math.floor(time / 60);
+    const secs = Math.floor(time % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!audioRef.current || duration === 0) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const width = rect.width;
+    const newTime = (x / width) * duration;
+    audioRef.current.currentTime = newTime;
+    setCurrentTime(newTime);
+  };
 
   const renderBanner = () => {
     const { type, src, fallbackImage } = userData.banner;
@@ -101,6 +157,7 @@ export function AboutSection() {
         animate={controls}
         className="max-w-6xl mx-auto"
       >
+        {/* Section Title */}
         <div className="text-center mb-12">
           <div className="pixel-divider text-muted-foreground mb-4">
             * * * * *
@@ -113,6 +170,7 @@ export function AboutSection() {
           </div>
         </div>
 
+        {/* Discord-style Profile Card */}
         <motion.div
           variants={{
             hidden: { opacity: 0, y: 20 },
@@ -120,12 +178,14 @@ export function AboutSection() {
           }}
           className="pixel-card overflow-hidden mb-12"
         >
+          {/* Banner */}
           <div className="relative h-48 md:h-64 lg:h-80 bg-muted">
             {renderBanner()}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute inset-0 scanlines opacity-20" />
           </div>
 
+          {/* Profile Info */}
           <div className="relative px-6 pb-6">
             <div className="relative -mt-16 mb-4 w-32 h-32 pixel-border-sm overflow-hidden bg-muted">
               <Image
@@ -158,6 +218,89 @@ export function AboutSection() {
           </div>
         </motion.div>
 
+        {/* Music Player */}
+        <motion.div
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } },
+          }}
+          className="mb-12"
+        >
+          <div className="pixel-card max-w-xs mx-auto overflow-hidden">
+            {/* Album Cover */}
+            <div className="relative h-40 w-full border-b-3 border-border">
+              <img
+                src="/audio/rough-day-cover.gif"
+                alt="Rough Day cover"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 scanlines opacity-20" />
+
+              {/* Play button overlay */}
+              <button
+                onClick={togglePlay}
+                className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-all group"
+              >
+                <div className="pixel-border-sm bg-card p-3 group-hover:shadow-pixel-sm transition-all">
+                  {isPlaying ? (
+                    <Pause className="h-6 w-6 text-foreground" />
+                  ) : (
+                    <Play className="h-6 w-6 text-foreground" />
+                  )}
+                </div>
+              </button>
+            </div>
+
+            {/* Song Info */}
+            <div className="p-3">
+              <p className="font-pixel text-[10px] text-foreground text-center mb-1">
+                ROUGH DAY
+              </p>
+              <p className="font-retro text-lg text-muted-foreground text-center mb-2">
+                RJ PASIN
+              </p>
+
+              {/* Progress Bar */}
+              <div className="space-y-1 mb-2">
+                <div
+                  className="w-full h-3 pixel-border-sm bg-background cursor-pointer overflow-hidden"
+                  onClick={handleProgressClick}
+                >
+                  <div
+                    className="h-full bg-primary transition-all duration-100"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <div className="flex justify-between font-pixel text-[8px] text-muted-foreground">
+                  <span>{formatTime(currentTime)}</span>
+                  <span>{formatTime(duration)}</span>
+                </div>
+              </div>
+
+              {/* Play Button */}
+              <div className="flex items-center justify-center">
+                <button
+                  onClick={togglePlay}
+                  className="pixel-btn bg-primary text-primary-foreground p-1.5 flex items-center justify-center"
+                >
+                  {isPlaying ? (
+                    <Pause className="h-3 w-3" />
+                  ) : (
+                    <Play className="h-3 w-3" />
+                  )}
+                </button>
+              </div>
+
+              <p className="font-pixel text-[6px] text-muted-foreground text-center mt-2">
+                {isPlaying ? 'NOW PLAYING...' : 'CLICK TO PLAY'}
+              </p>
+            </div>
+
+            <audio ref={audioRef} src="/audio/rough-day.mp3" loop />
+          </div>
+        </motion.div>
+
+        {/* Coding Stats */}
         <motion.div
           variants={{
             hidden: { opacity: 0, y: 20 },
