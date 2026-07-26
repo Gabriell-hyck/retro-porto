@@ -61,7 +61,7 @@ export function HeroSection() {
           transition={{ delay: 1.2 }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          {/* Projects Button */}
+          {/* See My Work Button */}
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Button
               size="lg"
@@ -74,7 +74,7 @@ export function HeroSection() {
             </Button>
           </motion.div>
 
-          {/* Contact Button */}
+          {/* Contact Me Button */}
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Button
               size="lg"
@@ -88,16 +88,28 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* PRESS START */}
+        {/* PRESS START - Now clickable */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
-          className="mt-12 font-pixel text-xs text-muted-foreground"
+          className="mt-12"
         >
-          <span className="animate-pixel-bounce inline-block">*</span>
-          {' '}PRESS START{' '}
-          <span className="animate-pixel-bounce inline-block" style={{ animationDelay: '0.2s' }}>*</span>
+          <button
+            onClick={() => {
+              document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="font-pixel text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer group"
+          >
+            <span className="animate-pixel-bounce inline-block group-hover:animate-pixel-jump">*</span>
+            {' '}PRESS START{' '}
+            <span
+              className="animate-pixel-bounce inline-block group-hover:animate-pixel-jump"
+              style={{ animationDelay: '0.2s' }}
+            >
+              *
+            </span>
+          </button>
         </motion.div>
       </motion.div>
     </section>

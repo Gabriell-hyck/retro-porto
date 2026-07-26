@@ -187,17 +187,36 @@ export function AboutSection() {
 
           {/* Profile Info */}
           <div className="relative px-6 pb-6">
-            <div className="relative -mt-16 mb-4 w-32 h-32 pixel-border-sm overflow-hidden bg-muted">
-              <Image
-                src={userData.profilePicture}
-                alt={userData.name}
-                fill
-                className="object-cover"
-                priority
-              />
+            {/* Profile Picture - Pixel dengan sudut tumpul */}
+            <div className="relative -mt-16 mb-4 flex flex-col items-center">
+              {/* Bingkai pixel dengan sudut tumpul */}
+              <div className="relative w-32 h-32 pixel-border overflow-hidden bg-muted">
+                <Image
+                  src={userData.profilePicture}
+                  alt={userData.name}
+                  fill
+                  className="object-cover"
+                  priority
+                />
+                {/* Sudut tumpul - bikin kesan rounded pixel */}
+                <div className="absolute top-0 left-0 w-2 h-2 bg-background" />
+                <div className="absolute top-0 right-0 w-2 h-2 bg-background" />
+                <div className="absolute bottom-0 left-0 w-2 h-2 bg-background" />
+                <div className="absolute bottom-0 right-0 w-2 h-2 bg-background" />
+                {/* Scanline tipis */}
+                <div className="absolute inset-0 scanlines opacity-10" />
+              </div>
+              
+              {/* Status ONLINE */}
+              <div className="mt-1.5 flex items-center justify-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-retro-green animate-pulse" />
+                <span className="font-pixel text-[8px] text-retro-green tracking-wider">
+                  ONLINE
+                </span>
+              </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-4 text-center md:text-left">
               <div>
                 <h3 className="font-pixel text-xl text-foreground">
                   {userData.name}
