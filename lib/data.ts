@@ -2,7 +2,6 @@ export interface SocialLinks {
   github: string;
   twitter: string;
   instagram: string;
-  tiktok: string;
 }
 
 export interface Project {
@@ -60,7 +59,6 @@ export const userData: UserData = {
     github: 'https://github.com/Gabriell-hyck',
     twitter: 'https://twitter.com/thisiseeb',
     instagram: 'https://instagram.com/gabrielldewaruci',
-    tiktok: 'https://tiktok.com/gabrielldewaruci'
   },
   projects: [
     {

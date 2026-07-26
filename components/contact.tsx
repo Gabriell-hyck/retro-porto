@@ -217,7 +217,6 @@ export function ContactSection() {
               <div className="space-y-2">
                 {[
                   { icon: Github, label: 'GitHub', url: userData.socialLinks.github },
-                  { icon: Music, label: 'Tiktok', url: userData.socialLinks.tiktok },
                   { icon: Twitter, label: 'Twitter', url: userData.socialLinks.twitter },
                   { icon: Instagram, label: 'Instagram', url: userData.socialLinks.instagram },
                 ].map((social) => (
