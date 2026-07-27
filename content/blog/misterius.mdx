@@ -1,0 +1,62 @@
+---
+title: "The Most Mysterious Code in Game Dev History: Fast Inverse Square Root"
+date: "2025-03-16"
+excerpt: "A single magic number, one line of a comment that just says what the fuck, and a piece of code nobody can definitively claim they wrote. This is the story of Quake III's most infamous function."
+---
+
+# The Most Mysterious Code in Game Dev History: Fast Inverse Square Root
+
+In the late 90s, id Software was quietly building Quake III Arena, a game that would go on to define an entire era of first person shooters. John Carmack was the studio's technical mastermind, the guy who made 3D graphics run on hardware that had no business running them. But buried inside the Quake III source code was a function that had nothing to do with Carmack's known style, no clear author credit, and a comment that has since become legendary among programmers.
+
+That function is `Q_rsqrt`, better known today as Fast Inverse Square Root. It calculates one over the square root of a number, a calculation used constantly in 3D graphics for lighting and normal vectors, and it does it roughly four times faster than the standard method available at the time. The catch is that the way it works looks less like engineering and more like black magic.
+
+## The Code Itself
+
+When Quake III's source was released publicly in 2005, programmers who opened up the math library found this sitting inside `code/game/q_math.c`:
+
+```c
+float Q_rsqrt(float number)
+{
+    long i;
+    float x2, y;
+    const float threehalfs = 1.5F;
+
+    x2 = number * 0.5F;
+    y  = number;
+    i  = *(long *)&y;                       // evil floating point bit level hacking
+    i  = 0x5f3759df - (i >> 1);             // what the fuck?
+    y  = *(float *)&i;
+    y  = y * (threehalfs - (x2 * y * y));   // 1st iteration
+    // y  = y * (threehalfs - (x2 * y * y));   // 2nd iteration, this can be removed
+
+    return y;
+}
+```
+
+That is not a typo. The comment really does say "what the fuck?" right above one of the most elegant hacks in computing history, sitting inside a commercial video game's shipped source code. Whoever wrote this either did not expect anyone to read it, or genuinely could not think of a better way to describe what was about to happen.
+
+## What 0x5f3759df Actually Is
+
+To understand why this number exists, you need to understand what the function is doing at the bit level rather than the mathematical level. Normally, computing an inverse square root means calling a square root function and then dividing 1 by the result, both of which are expensive operations for a CPU.
+
+Instead, this function reinterprets the bits of a floating point number as if they were a plain integer. Thanks to how IEEE 754 floating point numbers are structured, with an exponent and mantissa laid out in a particular order, a bit shift on that integer representation approximates a logarithmic operation. The line `i = 0x5f3759df - (i >> 1)` shifts those bits right by one, which roughly halves the exponent, and subtracts the result from a constant. That constant, 0x5f3759df, is a precisely tuned value that corrects the approximation so the output lands close to the true inverse square root once it is reinterpreted back as a float.
+
+It is essentially exploiting the internal binary layout of floating point numbers to fake a square root and a division using only integer subtraction and a bit shift. Then the function runs a single pass of Newton's method, the `y * (threehalfs - (x2 * y * y))` line, to refine that rough guess into something accurate enough for real-time graphics.
+
+The result is a function that gets within about 0.2 percent of the correct answer using operations that are dramatically cheaper than a hardware square root call, which mattered enormously on late 90s consumer CPUs.
+
+## Why Nobody Really Knows Who Wrote It
+
+This is where the story gets murky. John Carmack himself has said in interviews that he did not write the original version, and that he pulled it from somewhere else in the industry, likely from work related to SGI or other graphics programmers of that era.
+
+The name that comes up most often is Gary Tarolli, a co-founder of 3dfx Interactive, who has said he may have written an earlier version of a similar bit-hack technique but is not fully certain it is the exact same code. Other names occasionally mentioned include Cleve Moler, and there are references to similar techniques appearing in unpublished work tied to Ardent Computer in the mid 1980s, years before Quake III existed. Some programmers have also pointed to a rougher predecessor of the constant found in old SGI Indigo library code.
+
+What makes this genuinely unusual is that in an industry obsessed with crediting clever code, nobody has produced a signed, dated, definitive origin for this specific implementation and this specific constant. It seems to have passed informally between graphics programmers for over a decade before landing in id Software's codebase, mutating slightly along the way, until Carmack's team used it in Quake III without leaving a name attached.
+
+## Why It Is Still Considered Genius
+
+Even decades later, computer science courses and hacker forums still dissect this function because it demonstrates something rare: someone understood floating point representation deeply enough to intentionally corrupt it in a controlled, predictable way, then correct that corruption with a single elegant approximation step.
+
+Modern CPUs now have dedicated hardware instructions that make this trick largely unnecessary for most use cases. But the function survives as a teaching artifact precisely because it captures something that mattered enormously in game development history, squeezing every possible cycle of performance out of the hardware you had, even if it meant doing something that looked, to any programmer reading it fresh, completely insane.
+
+Which is probably exactly why whoever wrote that comment settled on "what the fuck?" It might be the most honest piece of documentation ever shipped in a AAA video game.

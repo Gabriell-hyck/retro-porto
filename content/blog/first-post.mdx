@@ -1,30 +1,53 @@
 ---
-title: 'Getting Started with Next.js 14'
-date: '2024-01-15'
-excerpt: 'Learn how to build modern web applications with Next.js 14 and the App Router.'
-thumbnail: '/blog/nextjs-14.jpg'
+title: "Gary Kildall: The Man Who Almost Became Bill Gates"
+date: "2024-01-15"
+excerpt: "He built the operating system that ran the personal computer revolution before Microsoft even existed. Then, on one afternoon in 1980, everything slipped away. This is the story of CP/M's forgotten father."
 ---
 
-# Getting Started with Next.js 14
+# Gary Kildall: The Man Who Almost Became Bill Gates
 
-Next.js 14 introduces several groundbreaking features that make building web applications faster and more efficient.
+Ask most people who invented the operating system that made the personal computer possible, and you will get one answer: Bill Gates. Almost nobody outside of computing history circles will say the name Gary Kildall. Which is strange, because before Microsoft ever wrote a line of an operating system, Kildall had already built one that ran on more machines than anything else on the market.
 
-## The App Router
+This is the story of how one meeting, one summer afternoon in 1980, and a series of small decisions ended up handing the entire personal computer industry to somebody else.
 
-The App Router is a new paradigm for building applications with Next.js. It provides:
+## Who Was Gary Kildall, and What Was CP/M
 
-- **Server Components**: Render components on the server for better performance
-- **Streaming**: Progressively render UI components
-- **React Suspense**: Built-in support for loading states
+Gary Kildall was a computer scientist who, in the early 1970s, was teaching at the Naval Postgraduate School in Monterey, California, while consulting for Intel on the side. Intel had just built some of the earliest microprocessors, and Kildall was one of the first people who looked at those chips and saw something more than a component for calculators or industrial controllers. He saw a computer.
 
-## Key Features
+Out of that insight came CP/M, short for Control Program for Microcomputers, which Kildall wrote in the mid 1970s and began distributing through his company, Digital Research, founded with his wife and business partner Dorothy McEwen. CP/M became the dominant operating system of the microcomputer era. By the late 1970s it was running on machines from IMSAI, North Star, Osborne, and dozens of other early computer makers. If you owned a business computer before the IBM PC existed, there was a very good chance CP/M was what made it work.
 
-### Server Actions
+## The Day IBM Came Calling
 
-Server Actions allow you to run server-side code directly from your components:
+By 1980, IBM had decided to build its own personal computer and needed an operating system fast. Bill Gates, whose company Microsoft was at the time mostly known for programming languages like BASIC, did not have an operating system to offer. When IBM representatives approached him, Gates pointed them toward the obvious choice in the industry: Gary Kildall and Digital Research.
 
-```typescript
-async function submitForm(formData: FormData) {
-  'use server'
-  // Process form data on the server
-}
+Here is where the story splits into legend and something closer to what actually happened.
+
+The popular version, repeated for decades in books and articles, says that when IBM's representatives showed up at Digital Research's offices, Kildall blew off one of the most important meetings in computing history to go joyriding in his private airplane, leaving his wife to deal with IBM alone. It is a great story. It is also, according to most serious historians of the period, not quite true.
+
+What the more carefully researched accounts suggest is that Kildall and his colleague Tom Rolander had a prior business commitment that morning, flying software out to a manufacturer using Kildall's plane, something Dorothy handled routinely as the company's business manager while Gary focused on engineering. IBM's team arrived that morning while Kildall was still out. What is not in dispute is what happened next.
+
+## The NDA Dorothy Would Not Sign
+
+Before IBM would even explain why they were visiting, they insisted Dorothy sign a strict one-sided non-disclosure agreement. On the advice of Digital Research's attorney, Dorothy refused to sign without Gary present to review it himself. That refusal stalled the meeting for hours.
+
+Accounts genuinely disagree on what happened when Kildall returned that afternoon. Some say he met with the IBM team and even reached a verbal understanding about licensing CP/M. Others say the two sides never actually sat down together at all. What both versions agree on is that by the time real discussion happened, the relationship had already soured, and the two sides could not settle a fundamental disagreement over money. Digital Research wanted to license CP/M the way it always had, through per-copy royalties. IBM wanted to pay a single flat fee and own the rights outright. Neither party would budge.
+
+## Enter Bill Gates
+
+With Digital Research stalled, IBM went back to Gates and asked if Microsoft could deliver an operating system instead. Gates said yes, despite Microsoft not actually having one to sell.
+
+What Microsoft did have was a connection. Gates and his partner Paul Allen knew about a product called QDOS, an operating system written by a programmer named Tim Paterson that was heavily influenced by CP/M's design. Microsoft bought the rights to QDOS for a modest sum, refined it, and licensed it to IBM as PC-DOS, which later became the retail version known as MS-DOS.
+
+Crucially, Gates structured the deal so Microsoft retained the right to license DOS to other computer makers too, not just IBM. As PC clones exploded through the 1980s, that decision alone became the foundation of Microsoft's fortune. Kildall would later confront IBM directly, arguing that DOS had copied too much of CP/M's structure. IBM's response was to offer CP/M as an alternative option on the IBM PC alongside DOS, priced at six times what DOS cost. Almost nobody chose the more expensive option.
+
+## A Tragic and Uncertain End
+
+Gary Kildall continued working in tech through the 1980s, eventually selling Digital Research to Novell in 1991. But by most accounts, the years after the IBM deal weighed on him. Friends and colleagues later described him as increasingly private, and he struggled with alcoholism in his later years.
+
+On July 8, 1994, Kildall was at the Franklin Street Bar and Grill, a biker bar in Monterey. He suffered a head injury there under circumstances that remain genuinely unclear. Different accounts over the years have suggested he fell from a chair, fell down a set of steps, or was involved in some kind of altercation. He checked in and out of the hospital twice before dying three days later, on July 11, 1994, at the age of 52. The coroner's report listed blunt force trauma to the head as the cause of death, while also noting signs of chronic alcoholism and an unclear connection to a possible heart issue. Police at the time described the death as suspicious, but no charges were ever filed and the full circumstances were never conclusively established.
+
+## The Forgotten Father of the PC
+
+What makes Kildall's story genuinely sad is not just the missed fortune. It is that history has largely reduced a serious computer scientist to a punchline about flying a plane at the wrong moment. Kildall did not just write an operating system. He was one of the first people to treat microprocessors as general purpose computers rather than glorified calculators, and CP/M's design influenced the very operating system that replaced it in the marketplace.
+
+Bill Gates himself, upon hearing of Kildall's death, called him one of the original pioneers of the PC revolution and a genuinely creative computer scientist. It is a strange kind of legacy: outcompeted commercially by the very industry he helped invent, remembered more for a myth about an airplane than for the code that got the personal computer off the ground in the first place.

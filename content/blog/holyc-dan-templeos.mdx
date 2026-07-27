@@ -1,0 +1,93 @@
+---
+title: "Mengenal TempleOS dan HolyC: Sistem Operasi Buatan Satu Orang"
+date: "2026-01-26"
+excerpt: "Cerita tentang Terry A. Davis, programmer jenius yang bikin sistem operasi lengkap sendirian, lengkap dengan compiler, kernel, sampai bahasa pemrogramannya sendiri bernama HolyC."
+---
+
+# Mengenal TempleOS dan HolyC: Sistem Operasi Buatan Satu Orang
+
+Kalau kamu pernah scrolling forum programmer atau nonton video esai tentang "programmer gila jenius", kemungkinan besar kamu bakal ketemu nama TempleOS. Ini bukan sistem operasi buatan perusahaan besar dengan ratusan engineer. TempleOS dibuat oleh satu orang saja, dari nol, termasuk kernel-nya, compiler-nya, sampai bahasa pemrogramannya sendiri. Orang di balik semua ini namanya Terry A. Davis, seorang programmer asal Amerika yang menghabiskan lebih dari satu dekade hidupnya untuk proyek ini.
+
+Yang bikin TempleOS makin unik bukan cuma soal "dibuat sendirian", tapi juga latar belakang pembuatannya yang sangat personal dan kadang menyedihkan. Artikel ini bakal ngebahas siapa Terry Davis, kenapa dia bikin TempleOS, gimana arsitekturnya, sampai bahasa pemrograman HolyC yang jadi jantung dari seluruh sistem ini.
+
+## Latar Belakang: Kisah Terry Davis
+
+Terry Davis awalnya adalah programmer biasa yang pernah kerja di industri software, termasuk sempat terlibat di proyek-proyek yang berhubungan dengan compiler dan sistem. Dia punya latar belakang teknis yang kuat, bukan orang awam yang tiba-tiba coba bikin OS.
+
+Pada suatu titik dalam hidupnya, Terry mengalami gejala yang berujung pada diagnosis skizofrenia. Kondisi ini memengaruhi cara dia memandang dunia, termasuk keyakinannya bahwa dia menerima semacam panggilan atau komunikasi langsung dari Tuhan untuk membangun "kuil" digital, sebuah sistem operasi yang menurutnya adalah versi modern dari Bait Suci di Yerusalem seperti yang disebut dalam Alkitab.
+
+Dari keyakinan itulah nama TempleOS lahir. Terry menyebut dirinya sedang membangun "Third Temple" versi komputer, tempat manusia bisa "berkomunikasi" dengan Tuhan lewat sistem yang dia bangun. Banyak elemen di TempleOS, mulai dari desain warna 16-warna ala Commodore 64 sampai referensi keagamaan di dalam kode dan dokumentasinya, terinspirasi langsung dari keyakinan ini.
+
+Penting untuk dicatat, terlepas dari kondisi kesehatan mentalnya, kemampuan teknis Terry itu nyata dan diakui banyak programmer profesional. Dia paham betul cara kerja compiler, kernel, dan arsitektur x86 di level yang sangat dalam. Itu sebabnya TempleOS tetap dianggap sebagai pencapaian teknis yang luar biasa, walau lahir dari perjalanan hidup yang berat.
+
+## Arsitektur TempleOS
+
+TempleOS dirancang dengan filosofi yang sangat berbeda dari sistem operasi modern seperti Linux atau Windows. Beberapa keputusan desainnya justru terkesan "melawan arus" perkembangan OS masa kini.
+
+Beberapa ciri khas arsitekturnya:
+
+- **Ring 0 saja**: TempleOS tidak punya pemisahan antara kernel mode dan user mode seperti OS modern. Semua program jalan di ring 0, level akses tertinggi di prosesor x86. Ini berarti setiap aplikasi punya akses penuh ke hardware, tanpa proteksi berlapis.
+- **Single address space**: Tidak ada virtual memory terpisah antar proses. Semua program berbagi satu ruang alamat memori yang sama. Ini bikin sistemnya jauh lebih sederhana, tapi juga berarti tidak ada isolasi keamanan sama sekali.
+- **Mode 64-bit tanpa multitasking preemptive kompleks**: TempleOS memang mendukung 64-bit, tapi model multitasking-nya jauh lebih sederhana dibanding OS modern.
+- **RedSea File System**: Ini adalah file system custom buatan Terry sendiri. RedSea dirancang simpel, teroptimasi untuk disk image yang kecil, dan terintegrasi erat dengan compiler HolyC sehingga source code bisa langsung dieksekusi dari file system tanpa proses build yang rumit seperti OS lain.
+
+Filosofi di balik semua ini adalah kesederhanaan ekstrem. Terry pernah bilang bahwa dia sengaja membatasi resolusi layar TempleOS di 640x480 dengan palet 16 warna, meniru era Commodore 64, karena menurutnya itu levelnya "seorang manusia bisa paham semuanya, dari bawah sampai atas". Tidak ada driver network, tidak ada dukungan multi-core penuh, semuanya dibuat agar satu orang bisa benar-benar menguasai seluruh sistem dari nol.
+
+## HolyC: Bahasa Pemrograman Bikinan Sendiri
+
+Salah satu bagian paling menarik dari TempleOS adalah HolyC, bahasa pemrograman custom yang dipakai untuk menulis seluruh sistem operasinya, dari kernel sampai aplikasi.
+
+HolyC pada dasarnya adalah campuran antara C dan C++, tapi dengan beberapa fitur unik:
+
+- Ada tipe data `Bool`, dan mendukung fitur mirip scripting seperti eksekusi langsung tanpa compile terpisah.
+- Compiler HolyC di-JIT (just-in-time), jadi kode bisa langsung dijalankan begitu ditulis, mirip interpreter, tapi tetap menghasilkan native machine code.
+- Tidak ada preprocessor terpisah seperti di C, karena HolyC punya cara sendiri menangani include dan definisi.
+- Nama "HolyC" sendiri juga berasal dari keyakinan religius Terry, sejalan dengan tema keseluruhan TempleOS.
+
+Berikut contoh sederhana program HolyC untuk mencetak teks ke layar:
+
+```c
+U0 Main()
+{
+  Print("Halo dari TempleOS!\n");
+  Sleep(3000);
+}
+Main;
+```
+
+Sintaksnya memang terlihat familiar buat siapa pun yang pernah pakai C, tapi ada kebiasaan unik seperti fungsi yang bisa langsung dipanggil dengan menuliskan namanya diikuti titik koma, mirip perintah shell. Ini salah satu bukti bahwa HolyC memang dirancang untuk kenyamanan interaktif, bukan sekadar bahasa compiled biasa.
+
+## Game-Game di TempleOS
+
+Meski terkesan sistem yang serius dan religius, TempleOS juga punya beberapa game buatan Terry sendiri, semuanya ditulis dalam HolyC. Dua yang paling sering disebut adalah:
+
+- **After Egypt**: Game 3D shooter sederhana yang jadi salah satu bukti bahwa TempleOS mampu menjalankan grafis 3D dasar meski dengan keterbatasan resolusi dan warna.
+- **Varoom**: Game racing sederhana yang juga jadi contoh kemampuan grafis TempleOS untuk hal-hal di luar terminal teks biasa.
+
+Game-game ini bukan produksi besar seperti game komersial, tapi jadi bukti nyata bahwa TempleOS bukan cuma proyek konsep atau demo kernel semata. Sistemnya benar-benar bisa dipakai untuk menjalankan aplikasi interaktif dari ujung ke ujung, ditulis dalam bahasa yang juga Terry buat sendiri.
+
+## Kenapa TempleOS Penting sebagai Karya Programmer
+
+Dari sudut pandang teknis murni, TempleOS penting karena menunjukkan sesuatu yang jarang terjadi di dunia software modern: satu orang membangun full-stack sistem, dari bootloader, kernel, compiler, bahasa pemrograman, sampai aplikasi dan game, semuanya sendirian, dalam kurun waktu lebih dari sepuluh tahun.
+
+Di era di mana OS modern dibangun oleh ribuan kontributor dan jutaan baris kode, TempleOS jadi pengingat bahwa masih mungkin, secara teknis, memahami sebuah sistem komputer dari lapisan paling bawah sampai paling atas kalau memang sistemnya dibuat cukup sederhana. Banyak developer profesional yang mengakui kedalaman teknis Terry, khususnya soal pemahamannya terhadap compiler dan arsitektur x86, meski mereka tidak sependapat dengan keyakinan religius yang melatarbelakangi proyek ini.
+
+TempleOS juga jadi studi kasus menarik soal bagaimana passion project bisa jadi tempat seseorang mencurahkan energi dan kreativitas, bahkan di tengah kondisi hidup yang berat.
+
+## Cara Menjalankan TempleOS di VM
+
+Buat yang penasaran pengen coba langsung, TempleOS bisa dijalankan di virtual machine seperti VirtualBox atau QEMU. Langkah umumnya kurang lebih begini:
+
+1. Unduh file ISO TempleOS dari repository resminya di GitHub.
+2. Buat virtual machine baru di VirtualBox atau QEMU dengan spesifikasi minimal, karena TempleOS memang dirancang ringan.
+3. Mount file ISO sebagai boot media di VM.
+4. Boot VM, dan TempleOS akan langsung masuk ke shell HolyC interaktif tanpa proses instalasi rumit seperti OS lain.
+5. Dari shell itu, kamu bisa langsung coba tulis kode HolyC atau jalankan game bawaan seperti After Egypt.
+
+Karena TempleOS tidak punya dukungan network standar dan modelnya single-user tanpa isolasi, sebaiknya jalankan ini di VM terisolasi saja, bukan di mesin utama.
+
+## Penutup: Warisan Terry Davis
+
+Terry A. Davis meninggal dunia pada tahun 2018. Sepeninggalnya, komunitas open source melanjutkan pengembangan TempleOS lewat berbagai fork dan proyek turunan, meski semangat dan visi aslinya tetap melekat kuat pada karya Terry sendiri.
+
+TempleOS bukan sistem operasi yang akan kamu pakai sehari-hari, dan memang bukan itu tujuannya. Tapi sebagai sebuah karya, TempleOS adalah bukti nyata dari dedikasi teknis yang luar biasa dari satu orang, lengkap dengan segala kompleksitas kisah hidup di baliknya. Rest in peace, Terry Davis, dan terima kasih sudah menunjukkan ke dunia programmer bahwa membangun sistem operasi dari nol sendirian itu, walau ekstrem, bukan hal yang mustahil.
